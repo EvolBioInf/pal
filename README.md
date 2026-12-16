@@ -1,4 +1,4 @@
-# [`pal`](https://owncloud.gwdg.de/index.php/s/NILramdus3p9DC9)
+# [`pal`](https://evolbio.files.academiccloud.de/s/3i32T5Cr2sKsNqt)
 ## Description
 Package for optimal pairwise alignment
 ## Author

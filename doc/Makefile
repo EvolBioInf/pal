@@ -2,7 +2,7 @@ date = $(shell git log | grep -m 1 Date | sed -r 's/Date: +[A-Z][a-z]+ ([A-Z][a-
 version = $(shell git describe)
 
 NAME = pal
-ownCloud = ~/WinHome/ownCloud
+ownCloud = ~/WinHome/Nextcloud
 
 all: $(NAME)Doc.pdf
 	echo $(date) | tr '_' ' ' > date.txt
