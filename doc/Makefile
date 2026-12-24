@@ -2,7 +2,7 @@ date = $(shell git log | grep -m 1 Date | sed -r 's/Date: +[A-Z][a-z]+ ([A-Z][a-
 version = $(shell git describe)
 
 NAME = pal
-ownCloud = ~/WinHome/Nextcloud
+cloud = ~/WinHome/Nextcloud
 
 all: $(NAME)Doc.pdf
 	echo $(date) | tr '_' ' ' > date.txt
@@ -14,10 +14,10 @@ all: $(NAME)Doc.pdf
 	latex $(NAME)Doc
 	dvipdf -dALLOWPSTRANSPARENCY $(NAME)Doc
 $(NAME)Doc.pdf: $(NAME)Doc.tex $(NAME).tex $(NAME)_test.tex
-publish: $(ownCloud)/docs/$(NAME)Doc.pdf
-$(ownCloud)/docs/$(NAME)Doc.pdf: $(NAME)Doc.pdf
-	if [ -d $(ownCloud) ]; then \
-		cp $(NAME)Doc.pdf $(ownCloud)/docs/; \
+publish: $(cloud)/docs/$(NAME)Doc.pdf
+$(cloud)/docs/$(NAME)Doc.pdf: $(NAME)Doc.pdf
+	if [ -d $(cloud) ]; then \
+		cp $(NAME)Doc.pdf $(cloud)/docs/; \
 	fi
 $(NAME).tex: ../$(NAME).org
 	bash ../scripts/org2nw ../$(NAME).org       | awk -f ../scripts/preWeave.awk | noweave -n -x > $(NAME).tex
